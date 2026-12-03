@@ -14,7 +14,7 @@ export default function Nav() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -40,7 +40,13 @@ export default function Nav() {
         hire me
       </a>
 
-      <button className={`nav-burger ${open ? 'nav-burger--open' : ''}`} onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className={`nav-burger ${open ? 'nav-burger--open' : ''}`}
+        onClick={() => setOpen(!open)}
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open}
+      >
         <span /><span /><span />
       </button>
     </nav>

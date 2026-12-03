@@ -1,16 +1,37 @@
-# React + Vite
+# Alisa Biliavska — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site: projects, experience, skills and certificates.
 
-Currently, two official plugins are available:
+**Stack:** React 19, Vite, plain CSS (no UI framework).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
 
-## React Compiler
+- Single-page layout: Hero, About, Skills, Projects & Experience, Contact
+- Certificate viewer: modal with image preview and a link to the original PDF
+- Custom cursor on mouse devices only; touch devices keep native behaviour
+- Responsive down to 360px, keyboard focus styles, `prefers-reduced-motion` support
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run lint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Structure
+
+```text
+src/
+├── components/   Nav, Cursor, CertModal
+├── sections/     Hero, About, Skills, Projects, Contact
+└── styles/       globals.css (colors, fonts, base styles)
+public/
+├── certs/        certificate PDFs + .webp previews
+└── alisa-hero.webp
+```
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/alisa-biliavska-9a771b349) · [GitHub](https://github.com/AlisaBel1) · alisa.programmerhack@gmail.com

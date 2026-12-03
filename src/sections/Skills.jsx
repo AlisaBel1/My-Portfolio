@@ -1,71 +1,32 @@
-import { useEffect, useRef } from 'react';
 import './Skills.css';
 
+// Only what I can defend in an interview. Core first.
 const techGroups = [
   {
-    title: 'Languages',
-    items: ['Python', 'Java', 'C#', 'JavaScript', 'TypeScript', 'Swift', 'HTML', 'CSS', '.NET'],
+    title: 'Core — daily use',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Node.js', 'REST APIs', 'Git'],
   },
   {
-    title: 'Frontend & 3D',
-    items: ['React.js', 'Next.js', 'Three.js', 'Vite', 'Webpack', 'Tailwind CSS'],
+    title: 'Also worked with',
+    items: ['Python', 'Java', 'MySQL', 'Firebase', 'MongoDB', 'Next.js', 'Tailwind CSS', 'Three.js', 'Docker', 'Vercel'],
   },
   {
-    title: 'Backend & DB',
-    items: ['Node.js', 'Spring Boot', 'REST APIs', 'MongoDB', 'MySQL', 'NoSQL'],
+    title: 'Networking',
+    items: ['Linux', 'TCP/IP', 'VLAN', 'Routing & Firewalls', 'MQTT', 'Modbus TCP', 'SNMP'],
   },
   {
-    title: 'Networking & Infrastructure',
-    items: ['Linux', 'TCP/IP', 'VLAN', 'Routing & Firewalls'],
-  },
-  {
-    title: 'IoT & Industrial Protocols',
-    items: ['MQTT', 'Modbus TCP', 'SNMP'],
-  },
-  {
-    title: 'Testing & Diagnostics',
-    items: ['Postman API Testing', 'Wireshark (Network Traffic Analysis)'],
-  },
-  {
-    title: 'Security & Pentesting',
-    items: ['Ethical Hacking', 'Metasploit', 'Aircrack-ng', 'TryHackMe labs'],
-  },
-  {
-    title: 'DevOps & Tools',
-    items: ['Git', 'Docker', 'Kubernetes', 'Figma', 'Jupyter', 'TensorFlow', 'Pandas'],
+    title: 'Testing & Security',
+    items: ['Postman', 'Wireshark', 'Metasploit', 'TryHackMe', 'WordPress malware cleanup'],
   },
 ];
 
-const bars = [
-  { label: 'Web Development', pct: 88 },
-  { label: 'Backend & APIs', pct: 75 },
-  { label: 'Data & ML', pct: 65 },
-  { label: 'Cybersecurity', pct: 60 },
-  { label: 'DevOps / Infra', pct: 55 },
+const focus = [
+  { label: 'Building', text: 'Full-stack web apps with React, TypeScript and Node.js' },
+  { label: 'Testing', text: 'API and network testing from a Teltonika lab internship' },
+  { label: 'Securing', text: 'Hardening and cleaning up real client sites' },
 ];
 
 export default function Skills() {
-  const barsRef = useRef([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const fill = entry.target.querySelector('.skill-fill');
-            const pct = entry.target.dataset.pct;
-            if (fill) fill.style.width = pct + '%';
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    barsRef.current.forEach(el => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section id="skills" className="skills">
       <div className="skills-inner">
@@ -79,24 +40,14 @@ export default function Skills() {
               My<br /><em>stack</em>
             </h2>
 
-            <div className="skill-bars">
-              {bars.map((b, i) => (
-                <div
-                  key={b.label}
-                  className="skill-bar-row"
-                  data-pct={b.pct}
-                  ref={el => barsRef.current[i] = el}
-                >
-                  <div className="skill-bar-meta">
-                    <span>{b.label}</span>
-                    <span className="mono">{b.pct}%</span>
-                  </div>
-                  <div className="skill-bar-track">
-                    <div className="skill-fill" style={{ width: 0 }} />
-                  </div>
-                </div>
+            <ul className="skill-focus">
+              {focus.map(f => (
+                <li key={f.label} className="skill-focus-row">
+                  <span className="mono skill-focus-label">{f.label}</span>
+                  <span className="skill-focus-text">{f.text}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <div className="skills-right">

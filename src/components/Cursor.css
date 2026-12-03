@@ -1,3 +1,7 @@
+@media not ((hover: hover) and (pointer: fine)) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
 .cursor-dot {
   position: fixed;
   top: -4px;

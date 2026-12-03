@@ -25,7 +25,7 @@ export default function Hero() {
 
       {/* ── Photo — right side, full height bleed ── */}
       <div className="hero-photo-wrap">
-        <img src="/alisa-hero.png" alt="Alisa Biliavska" className="hero-photo" />
+        <img src="/alisa-hero.webp" alt="Alisa Biliavska" className="hero-photo" width="1086" height="1448" fetchPriority="high" />
         {/* gradient blends photo into bg on left edge */}
         <div className="hero-photo-fade" />
       </div>
@@ -47,12 +47,12 @@ export default function Hero() {
         <div className="hero-sub-block" ref={subRef}>
           <p className="hero-role mono">
             <span className="hero-role-bracket">[</span>
-            Software Engineer
+            Full-stack Developer
             <span className="hero-role-bracket">]</span>
           </p>
           <p className="hero-desc">
-            Web Engineering · Data Systems · Cybersecurity<br />
-            Building things that ship.
+            React · TypeScript · Node.js, with a security mindset.<br />
+            I build web apps that real clients use.
           </p>
 
           <div className="hero-actions">
@@ -61,16 +61,16 @@ export default function Hero() {
           </div>
 
           <div className="hero-stack mono">
-            {['React', 'Node.js', 'Three.js', 'Python', 'Java', 'Docker'].map(t => (
+            {['React', 'TypeScript', 'Node.js', 'Python', 'Linux', 'Git'].map(t => (
               <span key={t} className="hero-tag">{t}</span>
             ))}
           </div>
         </div>
       </div>
 
-      {/* ── Chapter label like Mina Massoud ── */}
+      {/* ── Chapter label ── */}
       <div className="hero-chapter mono">
-        <span>零</span>
+        <span aria-hidden="true">零</span>
         <span>CHAPTER 00</span>
       </div>
 

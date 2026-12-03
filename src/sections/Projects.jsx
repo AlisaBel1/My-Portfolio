@@ -4,8 +4,8 @@ const projects = [
   {
     num: '01',
     title: 'TrackFlow Logistics OS',
-    desc: 'Full-stack logistics management platform with shipment tracking, order management, analytics, and an interactive animated landing page. Improved operational visibility across multiple teams.',
-    tags: ['React', 'Node.js', 'Vite', 'JavaScript', 'CSS', 'Vercel'],
+    desc: 'Logistics dashboard: create orders with form validation, track shipments, browse order history and export analytics to CSV. Settings persist in localStorage. Frontend-only demo with mock data; a Node.js + PostgreSQL backend is next.',
+    tags: ['React', 'JavaScript', 'Vite', 'CSS', 'Vercel'],
     live: 'https://track-flow-logistics-os.vercel.app',
     github: 'https://github.com/AlisaBel1/TrackFlow-Logistics-OS',
     accent: 'var(--accent)',
@@ -13,8 +13,8 @@ const projects = [
   {
     num: '02',
     title: 'Career Tracker',
-    desc: 'Web application for tracking job applications, interview stages, and career goals in one centralized dashboard. Simplifies the job search process with structured progress monitoring.',
-    tags: ['React', 'Node.js', 'Vite', 'JavaScript', 'Vercel'],
+    desc: 'Dashboard for tracking job applications, interview stages and career goals in one place.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Vite', 'Vercel'],
     live: 'https://career-tracker-zeta.vercel.app', 
     github: 'https://github.com/AlisaBel1/CareerTracker',
     accent: 'var(--accent2)',
@@ -23,18 +23,19 @@ const projects = [
 
 const experience = [
   {
+    period: 'Oct 2026 — now',
+    company: 'Regrasa',
+    role: 'Freelance Web Developer',
+    desc: 'Building the website for a custom-manufacturing company.',
+    tags: ['WordPress', 'HTML', 'CSS', 'PHP', 'Client work'],
+  },
+  {
     period: 'Aug 2026 — Oct 2026',
     company: 'Teltonika Networks',
     role: 'QA IoT Engineer Intern',
-    desc: 'Completed internship at the Teltonika laboratory, focusing on hardware-level testing and network diagnostics of industrial IoT devices. Administered Linux environments and configured complex network infrastructures including routing, VLANs and firewalls (OSI/TCP-IP models). Conducted API testing using Postman and validated industrial communication protocols to ensure robust network stability and security.',
+    desc: 'Tested industrial IoT routers and gateways in the Teltonika lab. Configured routing, VLANs and firewalls on real hardware, debugged traffic in Linux, tested device APIs with Postman and validated Modbus TCP, MQTT and SNMP.',
     tags: ['Linux', 'TCP/IP', 'VLAN', 'Routing', 'Firewalls', 'Postman', 'Industrial Protocols'],
     certificate: '/certs/teltonika-certificate.pdf',
-  },
-  {
-    period: 'Dec 2025',
-    company: 'JP Morgan Chase & Co',
-    role: 'Software Engineering Intern',
-    desc: 'Developed and maintained Java application features. Collaborated remotely via Git/GitHub, implemented and tested modules, fixed bugs, contributed to documentation. Stack: Spring, MySQL, REST APIs.',
   },
   {
     period: 'May 2025',

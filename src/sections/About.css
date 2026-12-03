@@ -110,6 +110,11 @@
 }
 
 .cert-item {
+  width: 100%;
+  background: none;
+  border: none;
+  font: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -121,10 +126,16 @@
 }
 
 .cert-clickable {
-  cursor: none;
+  cursor: pointer;
 }
 
-.cert-clickable:hover {
+.cert-clickable:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cert-clickable:hover,
+.cert-clickable:focus-visible {
   color: var(--text);
   border-color: var(--border-glow);
   padding-left: 6px;

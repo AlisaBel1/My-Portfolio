@@ -2,36 +2,43 @@ import { useState } from 'react';
 import CertModal from '../components/CertModal';
 import './About.css';
 
+// image = preview shown in the modal, pdf = original file
 const certs = [
   {
-    label: 'JP Morgan Chase — Software Engineering',
-    issuer: 'JP Morgan Chase & Co · December 2025',
-    image: '/certs/intern JP Morgan .pdf', 
-  },
-  {
-    label: 'Mastercard — Cybersecurity Specialist',
-    issuer: 'Mastercard',
-    image: '/certs/intern Mastercard.pdf',
+    label: 'IBM — Ethical Security with Linux',
+    issuer: 'IBM · Coursera',
+    image: '/certs/specialization-ibm-ethical-hacking.webp',
+    pdf: '/certs/Specialization IBM Ethical Hacking.pdf',
   },
   {
     label: 'IBM — Machine Learning with Python',
-    issuer: 'IBM',
-    image: '/certs/Coursera Machine learning with Python.pdf',
+    issuer: 'IBM · Coursera',
+    image: '/certs/coursera-machine-learning-with-python.webp',
+    pdf: '/certs/Coursera Machine learning with Python.pdf',
   },
   {
     label: 'IBM — Deep Learning · Keras & TensorFlow',
-    issuer: 'IBM',
-    image: '/certs/Coursera Deep Learning with Keras and Tensorflow.pdf',
+    issuer: 'IBM · Coursera',
+    image: '/certs/coursera-deep-learning-with-keras-and-tensorflow.webp',
+    pdf: '/certs/Coursera Deep Learning with Keras and Tensorflow.pdf',
   },
   {
-    label: 'SkillUp EDTech - Certified blockchain security professional',
-    issuer: 'SkillUp EDTech',
-    image: '/certs/Certified Blockchain Security Prof (CBSP).pdf',
+    label: 'Blockchain Security Professional (CBSP) exam prep',
+    issuer: 'Skill-Up EdTech · Coursera · Aug 2025',
+    image: '/certs/certified-blockchain-security-prof-cbsp.webp',
+    pdf: '/certs/Certified Blockchain Security Prof (CBSP).pdf',
   },
   {
-    label: 'IBM — Ethical Security with Linux',
-    issuer: 'IBM',
-    image: '/certs/Specialization IBM Ethical Hacking.pdf',
+    label: 'JPMorgan Chase — Software Engineering Job Simulation',
+    issuer: 'Forage · Dec 2025 · Kafka, H2, REST APIs',
+    image: '/certs/forage-jpmorgan-software-engineering.webp',
+    pdf: '/certs/intern JP Morgan .pdf',
+  },
+  {
+    label: 'Mastercard — Cybersecurity Job Simulation',
+    issuer: 'Forage · Dec 2025 · phishing simulation',
+    image: '/certs/forage-mastercard-cybersecurity.webp',
+    pdf: '/certs/intern Mastercard.pdf',
   },
 ];
 
@@ -57,22 +64,21 @@ export default function About() {
         <div className="about-grid">
           <div className="about-text">
             <h2 className="serif about-heading">
-              My<br />
-              <em>Certificates</em>
+              About<br />
+              <em>me</em>
             </h2>
             <p>
-              I build React interfaces, and I understand what runs underneath them.
+              I build web apps with React and I understand what runs underneath them.
               I'm a 4th-year Informatics Systems student at Vytautas Magnus University
-              who just wrapped up a QA internship at <strong>Teltonika Networks</strong>,
+              and I've just finished a QA internship at <strong>Teltonika Networks</strong>,
               testing industrial IoT hardware: VLANs, routing, firewalls, Modbus TCP,
               MQTT and SNMP.
             </p>
             <p>
-              I work empirically. I reproduce the bug, capture the packets, and
-              prove the fix before I call it done. Wireshark, Postman, a Linux box
-              and a test bench beat guessing every time. Add hands-on security work
-              (Metasploit, Aircrack-ng, TryHackMe) and a <strong>Mastercard</strong> cybersecurity
-              background and frontend development skills.
+              I work empirically. I reproduce the bug, capture the packets and
+              prove the fix before I call it done. Security is part of how I build:
+              I've cleaned up a hacked production WordPress site for a client and
+              practise on TryHackMe labs with Metasploit and Aircrack-ng.
             </p>
         
             <div className="about-langs">
@@ -89,15 +95,17 @@ export default function About() {
             <h3 className="mono about-certs-title">// certifications — click to view</h3>
             <ul>
               {certs.map((c) => (
-                <li
-                  key={c.label}
-                  className="cert-item cert-clickable"
-                  onClick={() => setSelected(c)}
-                  data-hover
-                >
-                  <span className="cert-dot" />
-                  <span className="cert-text">{c.label}</span>
-                  <span className="cert-view mono">view ↗</span>
+                <li key={c.label}>
+                  <button
+                    type="button"
+                    className="cert-item cert-clickable"
+                    onClick={() => setSelected(c)}
+                    data-hover
+                  >
+                    <span className="cert-dot" />
+                    <span className="cert-text">{c.label}</span>
+                    <span className="cert-view mono">view ↗</span>
+                  </button>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import './Cursor.css';
 
+const HOVER_TARGET = 'a, button, [data-hover]';
+
 export default function Cursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
@@ -9,11 +11,22 @@ export default function Cursor() {
   const raf = useRef(null);
 
   useEffect(() => {
+    // touch screens and keyboards don't need a fake cursor
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
     const move = (e) => {
       pos.current = { x: e.clientX, y: e.clientY };
       if (dotRef.current) {
         dotRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
       }
+    };
+
+    // event delegation: also works for elements rendered later (e.g. the modal)
+    const over = (e) => {
+      if (e.target.closest?.(HOVER_TARGET)) ringRef.current?.classList.add('hovered');
+    };
+    const out = (e) => {
+      if (e.target.closest?.(HOVER_TARGET)) ringRef.current?.classList.remove('hovered');
     };
 
     const animate = () => {
@@ -25,26 +38,23 @@ export default function Cursor() {
       raf.current = requestAnimationFrame(animate);
     };
 
-    const enter = () => ringRef.current?.classList.add('hovered');
-    const leave = () => ringRef.current?.classList.remove('hovered');
-
     window.addEventListener('mousemove', move);
-    document.querySelectorAll('a, button, [data-hover]').forEach(el => {
-      el.addEventListener('mouseenter', enter);
-      el.addEventListener('mouseleave', leave);
-    });
-
+    document.addEventListener('mouseover', over);
+    document.addEventListener('mouseout', out);
     raf.current = requestAnimationFrame(animate);
+
     return () => {
       window.removeEventListener('mousemove', move);
+      document.removeEventListener('mouseover', over);
+      document.removeEventListener('mouseout', out);
       cancelAnimationFrame(raf.current);
     };
   }, []);
 
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" />
-      <div ref={ringRef} className="cursor-ring" />
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
     </>
   );
 }

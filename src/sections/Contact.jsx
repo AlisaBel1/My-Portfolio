@@ -22,9 +22,9 @@ export default function Contact() {
               <em>something</em>
             </h2>
             <p className="contact-sub">
-              Open to internships, part-time collaborations,
-              and interesting freelance projects. Always happy
-              to chat about tech, ideas, and opportunities.
+              Open to junior full-stack roles in Lithuania or remote,
+              and to freelance web projects. The fastest way to reach
+              me is email.
             </p>
 
             <a
@@ -55,8 +55,8 @@ export default function Contact() {
         </div>
 
         <div className="contact-footer mono">
-          <span>© 2025 Alisa Biliavska</span>
-          <span>Built with React · Three.js</span>
+          <span>© {new Date().getFullYear()} Alisa Biliavska</span>
+          <span>Built with React · Vite</span>
           <span>Kaunas, Lithuania</span>
         </div>
       </div>
